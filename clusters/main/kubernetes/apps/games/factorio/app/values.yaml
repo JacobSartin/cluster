@@ -24,7 +24,7 @@ controllers:
       prepare-config:
         image:
           repository: docker.io/factoriotools/factorio
-          tag: 2.1.25-rootless@sha256:a66bde9522b7f5ae960f9077faf4f6a2420ec92d4b133984fd0088ade4a6938a
+          tag: 2.1.26-rootless@sha256:16102f8cf8456fda0bb54a6f8db332ec8eaea7bd936aa8745cd5458c208469c9
 
         command: [/bin/sh, -ec]
         args:
@@ -41,7 +41,7 @@ controllers:
       main:
         image:
           repository: docker.io/factoriotools/factorio
-          tag: 2.1.25-rootless@sha256:a66bde9522b7f5ae960f9077faf4f6a2420ec92d4b133984fd0088ade4a6938a
+          tag: 2.1.26-rootless@sha256:16102f8cf8456fda0bb54a6f8db332ec8eaea7bd936aa8745cd5458c208469c9
 
         command: [/bin/sh, -ec]
         args:
