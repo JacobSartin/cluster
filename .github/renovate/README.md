@@ -46,7 +46,13 @@ url: https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.15
 ```
 
 The source's versions must match the URL path segment being replaced.
-Moving branch URLs have no version to track.
+Moving branch and commit-pinned URLs have no version to track.
+
+## Dashboard revisions
+
+`base/dashboard-revisions.json5` updates the `revision` of a GrafanaDashboard
+`grafanaCom` source from grafana.com. It needs no marker; keep `revision`
+directly below `id`. Each revision counts as a patch update.
 
 ## Documentation URLs
 

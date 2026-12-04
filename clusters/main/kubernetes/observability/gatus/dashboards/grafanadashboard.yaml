@@ -1,0 +1,14 @@
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: gatus
+  namespace: gatus
+spec:
+  allowCrossNamespaceImport: true
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana
+  # renovate-dashboard: depName=ghcr.io/twin/gatus datasource=docker
+  url: https://raw.githubusercontent.com/TwiN/gatus/v5.38.0/.examples/docker-compose-grafana-prometheus/grafana/provisioning/dashboards/gatus.json
+  folder: Infrastructure

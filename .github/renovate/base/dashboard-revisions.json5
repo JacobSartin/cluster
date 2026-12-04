@@ -1,0 +1,25 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  customDatasources: {
+    "grafana-dashboards": {
+      defaultRegistryUrlTemplate: "https://grafana.com/api/dashboards/{{packageName}}",
+      format: "json",
+      transformTemplates: [
+        '{"releases": [{"version": $string(revision), "releaseTimestamp": updatedAt}], "homepage": "https://grafana.com/grafana/dashboards/" & $string(id)}',
+      ],
+    },
+  },
+  customManagers: [
+    {
+      customType: "regex",
+      description: "Update grafana.com dashboard revisions",
+      managerFilePatterns: ["/\\.ya?ml$/"],
+      matchStrings: ["grafanaCom:\\s+id: (?<packageName>\\d+)\\s+revision: (?<currentValue>\\d+)"],
+      depNameTemplate: "grafana.com/dashboards/{{packageName}}",
+      datasourceTemplate: "custom.grafana-dashboards",
+      // A revision is a single number; treat each one as a patch.
+      versioningTemplate: "regex:^(?<patch>\\d+)$",
+      depTypeTemplate: "grafana-dashboard",
+    },
+  ],
+}

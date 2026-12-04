@@ -11,6 +11,7 @@
     "github>JacobSartin/cluster//.github/renovate/base/chart-schema.json5",
     "github>JacobSartin/cluster//.github/renovate/base/chart-sources.json5",
     "github>JacobSartin/cluster//.github/renovate/base/dashboard-urls.json5",
+    "github>JacobSartin/cluster//.github/renovate/base/dashboard-revisions.json5",
     "github>JacobSartin/cluster//.github/renovate/base/docs-urls.json5",
     "github>JacobSartin/cluster//.github/renovate/base/cloudnative-pg.json5",
   ],

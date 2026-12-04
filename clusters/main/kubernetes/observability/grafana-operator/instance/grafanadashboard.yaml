@@ -10,7 +10,7 @@ spec:
     matchLabels:
       dashboards: grafana
   datasources:
-    - inputName: DS_PROMETHEUS
+    - inputName: DS_GRAFANACLOUD-STEVENSHAWPLAY-PROM
       datasourceName: prometheus
   grafanaCom:
     id: 24838
@@ -27,10 +27,6 @@ spec:
   instanceSelector:
     matchLabels:
       dashboards: grafana
-  datasources:
-    - inputName: DS_PROMETHEUS
-      datasourceName: prometheus
-  grafanaCom:
-    id: 22785
-    revision: 2
+  # renovate-dashboard: depName=ghcr.io/grafana/grafana-operator datasource=docker
+  url: https://raw.githubusercontent.com/grafana/grafana-operator/v5.26.0/deploy/helm/grafana-operator/files/dashboard.json
   folder: Infrastructure

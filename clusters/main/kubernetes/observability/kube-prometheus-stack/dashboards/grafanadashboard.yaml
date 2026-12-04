@@ -14,5 +14,5 @@ spec:
       datasourceName: prometheus
   grafanaCom:
     id: 1860
-    revision: 45
+    revision: 46
   folder: Infrastructure

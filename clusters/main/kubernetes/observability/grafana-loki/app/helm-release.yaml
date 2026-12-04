@@ -110,15 +110,40 @@ spec:
     monitoring:
       serviceMonitor:
         enabled: true
-        interval: 1m
+        # The recording rules use a 1m rate.
+        interval: 15s
       alerts:
         enabled: true
-        # Reads a recording rule from monitoring.rules, which is off.
-        disabled:
-          LokiRequestLatency: true
         overrides:
           LokiRequestErrors:
             severity: warning
+      rules:
+        enabled: true
+      dashboards:
+        enabled: true
+        defaultDashboardsTimezone: browser
+        grafanaOperator:
+          enabled: true
+          folder: Infrastructure
+          instanceSelector:
+            matchLabels:
+              dashboards: grafana
+        loki-bloom-build:
+          enabled: false
+        loki-bloom-gateway:
+          enabled: false
+        loki-deletion:
+          enabled: false
+        loki-logs:
+          enabled: false
+        loki-mixin-recording-rules:
+          enabled: false
+        loki-reads-resources:
+          enabled: false
+        loki-thanos-object-storage:
+          enabled: false
+        loki-writes-resources:
+          enabled: false
 
     write:
       replicas: 0

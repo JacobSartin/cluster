@@ -16,3 +16,19 @@ spec:
   sourceRef:
     kind: GitRepository
     name: cluster
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: gatus-dashboards
+  namespace: flux-system
+spec:
+  dependsOn:
+    - name: gatus
+    - name: grafana-operator
+  interval: 10m
+  path: clusters/main/kubernetes/observability/gatus/dashboards
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: cluster

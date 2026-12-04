@@ -15,3 +15,19 @@ spec:
   sourceRef:
     kind: GitRepository
     name: cluster
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: external-dns-dashboards
+  namespace: flux-system
+spec:
+  dependsOn:
+    - name: external-dns
+    - name: grafana-operator
+  interval: 10m
+  path: clusters/main/kubernetes/networking/external-dns/dashboards
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: cluster

@@ -1,0 +1,42 @@
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: alloy-controller
+  namespace: grafana-alloy
+spec:
+  allowCrossNamespaceImport: true
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana
+  # renovate-dashboard: depName=docker.io/grafana/alloy datasource=docker
+  url: https://raw.githubusercontent.com/grafana/alloy/v1.22.0/operations/alloy-mixin/rendered/dashboards/alloy-controller.json
+  folder: Infrastructure
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: alloy-resources
+  namespace: grafana-alloy
+spec:
+  allowCrossNamespaceImport: true
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana
+  # renovate-dashboard: depName=docker.io/grafana/alloy datasource=docker
+  url: https://raw.githubusercontent.com/grafana/alloy/v1.22.0/operations/alloy-mixin/rendered/dashboards/alloy-resources.json
+  folder: Infrastructure
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: alloy-loki
+  namespace: grafana-alloy
+spec:
+  allowCrossNamespaceImport: true
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana
+  # renovate-dashboard: depName=docker.io/grafana/alloy datasource=docker
+  url: https://raw.githubusercontent.com/grafana/alloy/v1.22.0/operations/alloy-mixin/rendered/dashboards/alloy-loki.json
+  folder: Infrastructure

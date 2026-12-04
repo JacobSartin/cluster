@@ -1,0 +1,51 @@
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: cilium-agent
+  namespace: kube-system
+spec:
+  allowCrossNamespaceImport: true
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana
+  datasources:
+    - inputName: DS_PROMETHEUS
+      datasourceName: prometheus
+  # renovate-dashboard: depName=quay.io/cilium/cilium datasource=docker
+  url: https://raw.githubusercontent.com/cilium/cilium/v1.20.5/install/kubernetes/cilium/files/cilium-agent/dashboards/cilium-dashboard.json
+  folder: Networking
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: cilium-operator
+  namespace: kube-system
+spec:
+  allowCrossNamespaceImport: true
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana
+  datasources:
+    - inputName: DS_PROMETHEUS
+      datasourceName: prometheus
+  # renovate-dashboard: depName=quay.io/cilium/cilium datasource=docker
+  url: https://raw.githubusercontent.com/cilium/cilium/v1.20.5/install/kubernetes/cilium/files/cilium-operator/dashboards/cilium-operator-dashboard.json
+  folder: Networking
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: hubble
+  namespace: kube-system
+spec:
+  allowCrossNamespaceImport: true
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana
+  datasources:
+    - inputName: DS_PROMETHEUS
+      datasourceName: prometheus
+  # renovate-dashboard: depName=quay.io/cilium/cilium datasource=docker
+  url: https://raw.githubusercontent.com/cilium/cilium/v1.20.5/install/kubernetes/cilium/files/hubble/dashboards/hubble-dashboard.json
+  folder: Networking

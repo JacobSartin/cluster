@@ -2,17 +2,17 @@
 apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
-  name: container-logs
-  namespace: grafana-loki
+  name: longhorn
+  namespace: longhorn-system
 spec:
   allowCrossNamespaceImport: true
   instanceSelector:
     matchLabels:
       dashboards: grafana
   datasources:
-    - inputName: DS_LOKI
-      datasourceName: loki
+    - inputName: DS_PROMETHEUS
+      datasourceName: prometheus
   grafanaCom:
-    id: 16966
-    revision: 1
-  folder: Infrastructure
+    id: 16888
+    revision: 14
+  folder: Storage
