@@ -45,7 +45,8 @@ spec:
                     # Exclude files that aged into the copy window after the run began.
                     rclone cryptcheck "rustfs:$bucket" "offsite:$bucket" --one-way \
                       --min-age 2h --max-age 25h || status=1
-                    rclone delete "offsite:$bucket" --min-age 60d -v || status=1
+                    # Server time from the listing; per-object mtime is a billed HEAD.
+                    rclone delete "offsite:$bucket" --min-age 60d --use-server-modtime -v || status=1
                   done
                   exit "$status"
               env:
