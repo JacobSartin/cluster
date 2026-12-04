@@ -13,7 +13,7 @@ controllers:
       main:
         image:
           repository: ghcr.io/minekube/gate
-          tag: v0.82.3@sha256:5c70572b67dabba01d0bcb309c6b8f8baeb55dd8004428ba0bcb1e3aeecbf69a
+          tag: v0.83.4@sha256:d76838210e6e35f0659f6f521e6e20f0c8bd42c6275c4ffe1e23213bffa1d413
 
         stdin: true
 
