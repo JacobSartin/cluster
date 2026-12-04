@@ -54,6 +54,9 @@ authentication_backend:
     base_dn: ${LDAP_BASE_DN}
     user: uid=svc-authelia,ou=people,${LDAP_BASE_DN}
     password: '{{ secret "/config/ldap/password" }}'
+    pooling:
+      enable: true
+      count: 5
 
 notifier:
   smtp:
