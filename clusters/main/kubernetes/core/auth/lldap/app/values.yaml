@@ -37,7 +37,7 @@ controllers:
       main:
         image:
           repository: docker.io/lldap/lldap
-          tag: v0.6.3-debian-rootless@sha256:7a7b5708355dbd56aa59d1496bb5f61b2e26af24ceb44f40e8e596ea34689708
+          tag: v0.6.4-debian-rootless@sha256:f4b881caea4434670d48e17f6102ad7af81da8faf30a00e27c1d3ba4e7ccbdc1
 
         env:
           TZ: ${TZ}
@@ -139,7 +139,7 @@ controllers:
       main:
         image:
           repository: docker.io/lldap/lldap
-          tag: v0.6.3-debian-rootless@sha256:7a7b5708355dbd56aa59d1496bb5f61b2e26af24ceb44f40e8e596ea34689708
+          tag: v0.6.4-debian-rootless@sha256:f4b881caea4434670d48e17f6102ad7af81da8faf30a00e27c1d3ba4e7ccbdc1
 
         command:
           - bash
