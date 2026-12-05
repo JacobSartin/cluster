@@ -1,5 +1,5 @@
 # renovate: datasource=docker depName=ghcr.io/0xerr0r/blocky
-# yaml-language-server: $schema=https://raw.githubusercontent.com/0xERR0R/blocky/v0.37.0/docs/config.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/0xERR0R/blocky/v0.38.0/docs/config.schema.json
 upstreams:
   groups:
     default:
