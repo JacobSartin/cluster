@@ -13,7 +13,7 @@ spec:
     - inputName: DS_PROMETHEUS
       datasourceName: prometheus
   # renovate-dashboard: depName=controlplaneio-fluxcd/flux-operator datasource=github-releases
-  url: https://raw.githubusercontent.com/controlplaneio-fluxcd/flux-operator/v0.64.0/config/monitoring/dashboards/flux-performance.json
+  url: https://raw.githubusercontent.com/controlplaneio-fluxcd/flux-operator/v0.64.1/config/monitoring/dashboards/flux-performance.json
   folder: Infrastructure
 ---
 apiVersion: grafana.integreatly.org/v1beta1
@@ -30,5 +30,5 @@ spec:
     - inputName: DS_PROMETHEUS
       datasourceName: prometheus
   # renovate-dashboard: depName=controlplaneio-fluxcd/flux-operator datasource=github-releases
-  url: https://raw.githubusercontent.com/controlplaneio-fluxcd/flux-operator/v0.64.0/config/monitoring/dashboards/flux-k8s-api-performance.json
+  url: https://raw.githubusercontent.com/controlplaneio-fluxcd/flux-operator/v0.64.1/config/monitoring/dashboards/flux-k8s-api-performance.json
   folder: Infrastructure
