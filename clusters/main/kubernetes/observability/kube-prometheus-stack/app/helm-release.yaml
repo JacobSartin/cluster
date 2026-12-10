@@ -18,6 +18,14 @@ spec:
 
     cleanPrometheusOperatorObjectNames: true
 
+    customRules:
+      # Booting nodes present client certificates valid for under 30 minutes.
+      KubeClientCertificateExpiration:
+        for: 15m
+      # After NodeDown (10m), which mutes it.
+      TargetDown:
+        for: 15m
+
     prometheusOperator:
       revisionHistoryLimit: 3
       resources:

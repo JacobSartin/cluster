@@ -18,13 +18,14 @@ spec:
             description: '{{ $labels.reason }}: flux-operator has not reconciled the Flux controllers for 10 minutes, so nothing deploys.'
 
         - alert: FluxResourceNotReady
-          expr: flux_resource_info{ready=~"False|Unknown", suspended="False"} == 1
+          # Aggregated: ready and reason change on every retry, which would restart the timer.
+          expr: max by (kind, exported_namespace, name) (flux_resource_info{ready=~"False|Unknown", suspended="False"}) == 1
           for: 15m
           labels:
             severity: warning
           annotations:
             summary: 'Flux {{ $labels.kind }} {{ $labels.exported_namespace }}/{{ $labels.name }} is not ready'
-            description: '{{ $labels.reason }}: the object has not been Ready for 15 minutes. Read its status conditions with flux get or kubectl describe.'
+            description: The object has not been Ready for 15 minutes. Read its status conditions with flux get or kubectl describe.
 
         - alert: FluxOperatorMetricsMissing
           expr: absent(flux_instance_info)

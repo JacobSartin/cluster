@@ -41,6 +41,24 @@ spec:
         - name: severity
           value: warning
           matchType: =
+    - equal: ["node"]
+      sourceMatch:
+        - name: alertname
+          value: NodeDown
+          matchType: =
+      targetMatch:
+        - name: alertname
+          value: KubeNodeUnreachable|KubeNodeNotReady|KubeletInstanceUnreachable
+          matchType: =~
+    # Symptoms of a down node that carry no label naming it.
+    - sourceMatch:
+        - name: alertname
+          value: NodeDown
+          matchType: =
+      targetMatch:
+        - name: alertname
+          value: TargetDown|KubePodNotReady|KubeDeploymentReplicasMismatch|KubeStatefulSetReplicasMismatch|KubeDaemonSetRolloutStuck|KubeDaemonSetMisScheduled|KubeControllerManagerInstanceUnreachable|KubeSchedulerInstanceUnreachable|etcdMembersDown|CiliumNodesUnreachable
+          matchType: =~
   receivers:
     - name: "null"
     - name: healthchecks
@@ -61,7 +79,8 @@ spec:
             [{{ .Status | toUpper }}{{ if eq .Status "firing" }}:{{ .Alerts.Firing | len }}{{ end }}]
             {{ .CommonLabels.alertname }}
           message: |-
-            {{- range .Alerts }}
+            {{- range $i, $alert := .Alerts }}
+            {{- if lt $i 8 }}
             **{{ .Labels.severity | toUpper }}**
             {{- if ne .Annotations.summary "" }} {{ .Annotations.summary }}
             {{- else if ne .Annotations.message "" }} {{ .Annotations.message }}
@@ -76,5 +95,9 @@ spec:
             {{- if .Labels.instance }} `{{ .Labels.instance }}`{{ end }}
             {{- if .Labels.node }} `{{ .Labels.node }}`{{ end }}
             {{- if eq .Status "firing" }} since <t:{{ .StartsAt.Unix }}:R>{{ else }} resolved <t:{{ .EndsAt.Unix }}:R>{{ end }}
+            {{ end }}
+            {{- end }}
+            {{- if gt (len .Alerts) 8 }}
+            Showing 8 of {{ len .Alerts }} alerts.
             {{ end }}
             [Alertmanager]({{ .ExternalURL }})

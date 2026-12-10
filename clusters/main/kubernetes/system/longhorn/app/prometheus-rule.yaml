@@ -18,13 +18,16 @@ spec:
             description: The volume has had no usable replica for 5 minutes and cannot serve I/O. Salvage a replica in the Longhorn UI before deleting anything.
 
         - alert: LonghornVolumeDegraded
-          expr: longhorn_volume_robustness{state="degraded"} == 1
+          # Only while every kubelet is reachable: a down node is NodeDown's to report.
+          expr: |
+            longhorn_volume_robustness{state="degraded"} == 1
+              unless on () (up{job="kubelet", metrics_path="/metrics"} == 0)
           for: 1h
           labels:
             severity: warning
           annotations:
             summary: 'Longhorn volume {{ $labels.volume }} ({{ $labels.pvc_namespace }}/{{ $labels.pvc }}) has been degraded for an hour'
-            description: A replica is missing and no rebuild has replaced it. A node left cordoned after a reboot blocks the rebuild; uncordon it or find out why the rebuild fails.
+            description: A replica is missing and no rebuild has replaced it in an hour with every node up. A node left cordoned after a reboot blocks the rebuild; uncordon it or find out why the rebuild fails.
 
         - alert: LonghornVolumeReadOnly
           expr: longhorn_volume_file_system_read_only == 1
@@ -42,7 +45,7 @@ spec:
             severity: warning
           annotations:
             summary: 'Longhorn node {{ $labels.node }} is not ready: {{ $labels.condition_reason }}'
-            description: Replicas on the node are unavailable and volumes with a replica there are degraded. Expected while the node is down for maintenance.
+            description: longhorn-manager runs on the node but reports it not ready, so its replicas are unavailable and volumes with a replica there are degraded. A node that is down reports nothing here; NodeDown covers it.
 
         - alert: LonghornDiskSpaceLow
           expr: longhorn_disk_usage_bytes / longhorn_disk_capacity_bytes > 0.85

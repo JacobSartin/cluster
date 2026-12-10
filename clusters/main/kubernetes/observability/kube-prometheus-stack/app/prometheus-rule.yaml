@@ -76,3 +76,15 @@ spec:
           annotations:
             summary: 'NVMe drive {{ $labels.chip }} on {{ $labels.kubernetes_node }} is at {{ $value | printf "%.0f" }} °C'
             description: The drive's composite temperature has stayed above 70 °C for 30 minutes. Check the unit's airflow over the drive.
+    - name: node.down
+      rules:
+        - alert: NodeDown
+          # Source of the Alertmanager inhibit rules: longer than a reboot, shorter than the alerts it mutes (15m).
+          expr: up{job="kubelet", metrics_path="/metrics"} == 0
+          for: 10m
+          keep_firing_for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: 'Node {{ $labels.node }} is down'
+            description: Prometheus has not reached the kubelet for 10 minutes. Alertmanager mutes the pod, DaemonSet and target alerts a down node causes until 10 minutes after it returns.
