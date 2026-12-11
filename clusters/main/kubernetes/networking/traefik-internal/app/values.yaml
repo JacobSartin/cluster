@@ -1,5 +1,5 @@
 # renovate-schema: datasource=docker depName=ghcr.io/traefik/helm/traefik registryUrl=https://ghcr.io
-# yaml-language-server: $schema=https://raw.githubusercontent.com/traefik/traefik-helm-chart/v43.1.0/traefik/values.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/traefik/traefik-helm-chart/v43.2.0/traefik/values.schema.json
 ---
 core:
   strictTLSOptions: true
