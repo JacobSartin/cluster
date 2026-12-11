@@ -108,7 +108,7 @@ spec:
                       key: password
                 - name: LOGS_DRILLDOWN_VERSION
                   # renovate: datasource=github-releases depName=grafana/logs-drilldown
-                  value: 3.3.0
+                  value: 3.4.0
                 - name: METRICS_DRILLDOWN_VERSION
                   # renovate: datasource=github-releases depName=grafana/metrics-drilldown
                   value: 3.2.0
