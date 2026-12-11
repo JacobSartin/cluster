@@ -24,7 +24,10 @@ spec:
             JSONPatch{
               op: "add",
               path: "/spec/restic/storageClassName",
-              value: "longhorn-single"
+              value: request.resource.resource == "replicationsources" &&
+                object.spec.restic.?copyMethod.orValue("") == "Clone"
+                ? "longhorn-volsync-clone"
+                : "longhorn-single"
             },
             JSONPatch{
               op: "add",

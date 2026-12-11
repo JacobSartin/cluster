@@ -6,6 +6,7 @@ resources:
   - pod-disruption-budget.yaml
   - webhook-pvc-match-policy.yaml
   - storage-class-single-replica.yaml
+  - storage-class-volsync-clone.yaml
   - volumeSnapshotClass.yaml
   - httproute.yaml
   - network-policy.yaml

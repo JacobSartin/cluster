@@ -66,7 +66,7 @@ spec:
     schedule: 0 0 * * *
   restic:
     repository: assettocorsa-manager-restic
-    copyMethod: Snapshot
+    copyMethod: Clone
     pruneIntervalDays: 7
     retain:
       hourly: 6
@@ -74,6 +74,7 @@ spec:
       weekly: 4
       monthly: 3
       yearly: 1
+    storageClassName: longhorn-volsync-clone
     accessModes: [ReadWriteOnce]
     cacheCapacity: 1Gi
     moverSecurityContext:
