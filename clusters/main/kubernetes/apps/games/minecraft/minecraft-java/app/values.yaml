@@ -5,7 +5,7 @@ controllers:
     forceRename: minecraft-java
     annotations:
       configmap.reloader.stakater.com/reload: minecraft-java-mods,minecraft-java-codeserver-settings
-    replicas: 1
+    replicas: 0
     strategy: Recreate
 
     pod:
