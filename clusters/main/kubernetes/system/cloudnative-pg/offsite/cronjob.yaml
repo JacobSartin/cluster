@@ -36,15 +36,34 @@ spec:
                   RCLONE_CONFIG_OFFSITE_PASSWORD2="$(printf '%s' "$CRYPT_SALT" | rclone obscure -)"
                   export RCLONE_CONFIG_OFFSITE_PASSWORD RCLONE_CONFIG_OFFSITE_PASSWORD2
                   unset CRYPT_PASSWORD CRYPT_SALT
+                  # Keep hourly copies small. The 03 UTC run catches up on older files.
+                  set -- --min-age 1h
+                  if [ "$(date -u +%H)" != 03 ]; then
+                    set -- "$@" --max-age 48h
+                  fi
+                  file_list=/tmp/cnpg-offsite-files
                   status=0
                   for bucket in $BUCKETS; do
                     echo "== $bucket"
-                    rclone mkdir "rustfs:$bucket" && rclone mkdir "offsite:$bucket" || { status=1; continue; }
-                    rclone copy "rustfs:$bucket" "offsite:$bucket" --min-age 1h --immutable \
-                      --stats-one-line --stats 0 -v || status=1
-                    # Exclude files that aged into the copy window after the run began.
-                    rclone cryptcheck "rustfs:$bucket" "offsite:$bucket" --one-way \
-                      --min-age 2h --max-age 25h || status=1
+                    if ! rclone mkdir "rustfs:$bucket" || ! rclone mkdir "offsite:$bucket"; then
+                      status=1
+                      continue
+                    fi
+                    # Select by age on RustFS so rclone does not HEAD unrelated R2 objects.
+                    if rclone lsf "rustfs:$bucket" --recursive --files-only "$@" > "$file_list"; then
+                      rclone copy "rustfs:$bucket" "offsite:$bucket" --files-from-raw "$file_list" \
+                        --immutable --stats-one-line --stats 0 -v || status=1
+                    else
+                      status=1
+                    fi
+                    # Allow an hour of slack between the copy and verification windows.
+                    if rclone lsf "rustfs:$bucket" --recursive --files-only \
+                      --min-age 2h --max-age 25h > "$file_list"; then
+                      rclone cryptcheck "rustfs:$bucket" "offsite:$bucket" --one-way \
+                        --files-from-raw "$file_list" || status=1
+                    else
+                      status=1
+                    fi
                     # Server time from the listing; per-object mtime is a billed HEAD.
                     rclone delete "offsite:$bucket" --min-age 60d --use-server-modtime -v || status=1
                   done
