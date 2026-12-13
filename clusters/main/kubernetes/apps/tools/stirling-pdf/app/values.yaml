@@ -15,7 +15,7 @@ controllers:
       main:
         image:
           repository: ghcr.io/stirling-tools/s-pdf
-          tag: 3.5.0-ultra-lite@sha256:352d0e8cbaca82ac59989875456935a33a554882f15466b5d6f93142ff9b0043
+          tag: 3.6.0-ultra-lite@sha256:490dbad2f53a3241d7d945717752d98b24019baa072d62f6a1002112a61cede1
 
         env:
           TZ: ${TZ}
