@@ -22,7 +22,7 @@ spec:
       defaultReplicaCount: "2"
       storageOverProvisioningPercentage: "100"
       # renovate-docs: datasource=docker depName=ghcr.io/home-operations/charts-mirror/longhorn registryUrl=https://ghcr.io
-      # https://longhorn.io/docs/1.13.0/maintenance/maintenance/#node-drain-policy-recommendations
+      # https://longhorn.io/docs/1.13.1/maintenance/maintenance/#node-drain-policy-recommendations
       nodeDrainPolicy: "allow-if-replica-is-stopped"
       replicaReplenishmentWaitInterval: "1800"
       concurrentReplicaRebuildPerNodeLimit: "4"
