@@ -14,6 +14,9 @@ spec:
     crds: CreateReplace
   upgrade:
     crds: CreateReplace
+    # Longhorn managers refuse to start after a downgrade.
+    strategy:
+      name: RetryOnFailure
   values:
     defaultSettings:
       # Create default disks only on explicitly configured nodes.
@@ -83,3 +86,20 @@ spec:
     metrics:
       serviceMonitor:
         enabled: true
+  postRenderers:
+    - kustomize:
+        patches:
+          # Required pod anti-affinity fills both nodes. Free one slot before starting a replacement.
+          - target:
+              group: apps
+              version: v1
+              kind: Deployment
+              name: longhorn-(global-manager|ui)
+            patch: |-
+              - op: add
+                path: /spec/strategy
+                value:
+                  type: RollingUpdate
+                  rollingUpdate:
+                    maxSurge: 0
+                    maxUnavailable: 1
