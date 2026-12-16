@@ -26,6 +26,16 @@ spec:
                 app.kubernetes.io/name: capsule
             topologyKey: kubernetes.io/hostname
     manager:
+      controllers:
+        replications:
+          affinity:
+            podAntiAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - labelSelector:
+                    matchLabels:
+                      app.kubernetes.io/instance: capsule
+                      app.kubernetes.io/name: capsule-replications
+                  topologyKey: kubernetes.io/hostname
       deploymentStrategy:
         type: RollingUpdate
         rollingUpdate:
