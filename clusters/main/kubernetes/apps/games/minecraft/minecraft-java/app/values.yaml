@@ -184,7 +184,7 @@ controllers:
       codeserver:
         image:
           repository: ghcr.io/coder/code-server
-          tag: 4.150.0-bookworm@sha256:d78675dcb193f3a76770b623d0aa6d9aace1c0f7fee59c1225800307eb1cd4d4
+          tag: 4.151.0-bookworm@sha256:882b81acd156ed7f7a17764c8a92c308ea2a1349acd7f59abe440e622da73d04
 
         # Bypass fixuid when Kubernetes sets the UID.
         command:
