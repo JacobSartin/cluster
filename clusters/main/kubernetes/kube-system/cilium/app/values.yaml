@@ -1,5 +1,5 @@
 # renovate-schema: datasource=docker depName=quay.io/cilium/charts/cilium registryUrl=https://quay.io
-# yaml-language-server: $schema=https://raw.githubusercontent.com/cilium/cilium/v1.20.5/install/kubernetes/cilium/values.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/cilium/cilium/v1.20.6/install/kubernetes/cilium/values.schema.json
 ---
 hubble:
   enabled: true
