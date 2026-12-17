@@ -27,13 +27,13 @@ spec:
             description: 'Renewal was due {{ $value | humanizeDuration }} ago. Check the Order and the ACME challenge; a rejected DNS provider token stalls every certificate of the issuer.'
 
         - alert: CertManagerCertificateRenewalOverdue
-          expr: certmanager_certificate_expiration_timestamp_seconds - time() < 21 * 24 * 3600
+          expr: certmanager_certificate_expiration_timestamp_seconds - time() < 7 * 24 * 3600
           for: 1h
           labels:
             severity: warning
           annotations:
             summary: 'Certificate {{ $labels.exported_namespace }}/{{ $labels.name }} expires in {{ $value | humanizeDuration }}'
-            description: Renewal is more than a week overdue. Check the CertificateRequest, the Order and the ACME challenge.
+            description: Check the CertificateRequest and issuer for renewal errors.
 
         - alert: CertManagerCertificateExpiringSoon
           expr: certmanager_certificate_expiration_timestamp_seconds - time() < 7 * 24 * 3600
