@@ -10,5 +10,5 @@ spec:
     matchLabels:
       dashboards: grafana
   # renovate-dashboard: depName=ghcr.io/external-secrets/external-secrets datasource=docker
-  url: https://raw.githubusercontent.com/external-secrets/external-secrets/v2.15.0/deploy/charts/external-secrets/files/monitoring/grafana-dashboard.json
+  url: https://raw.githubusercontent.com/external-secrets/external-secrets/v3.0.0/deploy/charts/external-secrets/files/monitoring/grafana-dashboard.json
   folder: Infrastructure
