@@ -15,6 +15,14 @@ spec:
     mode: warn
   values:
     alloy:
+      # The raw syslog format in config.alloy is experimental.
+      stabilityLevel: experimental
+      extraPorts:
+        - name: talos-kernel
+          port: 5140
+          targetPort: 5140
+          hostPort: 5140
+          protocol: UDP
       resources:
         requests:
           cpu: 15m

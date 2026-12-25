@@ -197,3 +197,60 @@ loki.process "pod_logs" {
 
         forward_to = [loki.write.default.receiver]
 }
+
+// Kernel logs from the other Talos nodes, one JSON object per datagram.
+loki.relabel "talos_kernel" {
+        forward_to = []
+
+        rule {
+                source_labels = ["__syslog_connection_ip_address"]
+                target_label  = "instance"
+        }
+}
+
+loki.source.syslog "talos_kernel" {
+        listener {
+                address        = "0.0.0.0:5140"
+                protocol       = "udp"
+                syslog_format  = "raw"
+                udp_queue_size = 8192
+                labels         = {job = "talos-kernel"}
+        }
+
+        relabel_rules = loki.relabel.talos_kernel.rules
+        forward_to    = [loki.process.talos_kernel.receiver]
+}
+
+// Nodes send to several receivers. Labels must not name the receiver, so Loki drops the copies.
+loki.process "talos_kernel" {
+        stage.static_labels {
+                values = {
+                        cluster = "main",
+                }
+        }
+
+        stage.json {
+                expressions = {
+                        level = "\"talos-level\"",
+                        msg   = "msg",
+                        time  = "\"talos-time\"",
+                }
+        }
+
+        stage.timestamp {
+                source = "time"
+                format = "RFC3339Nano"
+        }
+
+        stage.structured_metadata {
+                values = {
+                        level = "",
+                }
+        }
+
+        stage.output {
+                source = "msg"
+        }
+
+        forward_to = [loki.write.default.receiver]
+}
