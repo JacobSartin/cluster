@@ -63,7 +63,7 @@ spec:
             severity: warning
           annotations:
             summary: 'Longhorn disk {{ $labels.disk }} on {{ $labels.node }} is unhealthy'
-            description: Longhorn's disk health check has failed for 15 minutes. Check the host disk and its SMART data in Scrutiny.
+            description: Longhorn's disk health check has failed for 15 minutes. Check the host disk and its smartctl_device metrics in Prometheus.
 
         - alert: LonghornMetricsMissing
           expr: absent(up{job="longhorn-backend"} == 1)

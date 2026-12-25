@@ -1,0 +1,63 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: smartctl-exporter
+  namespace: smartctl-exporter
+spec:
+  interval: 15m
+  chartRef:
+    kind: OCIRepository
+    name: prometheus-smartctl-exporter
+    namespace: flux-system
+  timeout: 20m
+  values:
+    fullnameOverride: smartctl-exporter
+
+    # Only binds a pod security policy role, which this cluster lacks.
+    rbac:
+      create: false
+
+    config:
+      # The physical drives; Longhorn volumes appear as nvme2 and up.
+      device_include: ^nvme[01]$
+
+    resources:
+      requests:
+        cpu: 10m
+        memory: 32Mi
+
+    serviceMonitor:
+      enabled: true
+      relabelings:
+        - action: replace
+          sourceLabels: ["__meta_kubernetes_pod_node_name"]
+          targetLabel: instance
+
+    # The joins add the model and serial number, because device names can swap on a reboot.
+    prometheusRules:
+      enabled: true
+      rules:
+        smartCTLDeviceMediaErrors:
+          expr: smartctl_device_media_errors * on (instance, device) group_left (model_name, serial_number) smartctl_device != 0
+          annotations:
+            description: "{{ $labels.model_name }} (serial {{ $labels.serial_number }}, {{ $labels.device }}) on {{ $labels.instance }} has {{ $value }} media errors"
+        smartCTLDeviceCriticalWarning:
+          expr: smartctl_device_critical_warning * on (instance, device) group_left (model_name, serial_number) smartctl_device != 0
+          annotations:
+            description: "{{ $labels.model_name }} (serial {{ $labels.serial_number }}, {{ $labels.device }}) on {{ $labels.instance }} has critical controller warnings"
+        smartCTLDeviceAvailableSpareUnderThreshold:
+          expr: (smartctl_device_available_spare < smartctl_device_available_spare_threshold) * on (instance, device) group_left (model_name, serial_number) smartctl_device
+          annotations:
+            description: "{{ $labels.model_name }} (serial {{ $labels.serial_number }}, {{ $labels.device }}) on {{ $labels.instance }} has {{ $value }}% spare capacity left, under its threshold"
+        smartCTLDeviceStatus:
+          expr: smartctl_device_smart_status * on (instance, device) group_left (model_name, serial_number) smartctl_device != 1
+          annotations:
+            description: "{{ $labels.model_name }} (serial {{ $labels.serial_number }}, {{ $labels.device }}) on {{ $labels.instance }} fails its SMART health check"
+        smartCTLDDeviceTemperature:
+          # The chart's 60 °C is reached in normal use; the drives peak near 67 °C.
+          expr: smartctl_device_temperature{temperature_type="current"} * on (instance, device) group_left (model_name, serial_number) smartctl_device > 70
+          annotations:
+            summary: Device has temperature higher than 70°C
+            description: "{{ $labels.model_name }} (serial {{ $labels.serial_number }}, {{ $labels.device }}) on {{ $labels.instance }} is at {{ $value }}°C"

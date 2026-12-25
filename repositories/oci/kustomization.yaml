@@ -29,6 +29,7 @@ resources:
   - node-feature-discovery.yaml
   - plugin-barman-cloud.yaml
   - prometheus-operator-crds.yaml
+  - prometheus-smartctl-exporter.yaml
   - reloader.yaml
   - spegel.yaml
   - traefik.yaml

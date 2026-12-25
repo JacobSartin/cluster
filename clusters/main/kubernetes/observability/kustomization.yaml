@@ -8,4 +8,5 @@ resources:
   - headlamp/ks.yaml
   - prometheus-operator-crds/ks.yaml
   - kube-prometheus-stack/ks.yaml
+  - smartctl-exporter/ks.yaml
   - unpoller/ks.yaml

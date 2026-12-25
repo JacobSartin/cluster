@@ -67,15 +67,6 @@ spec:
             summary: 'DIMM {{ $labels.chip }} on {{ $labels.kubernetes_node }} is at {{ $value | printf "%.0f" }} °C, above its critical limit'
             description: The memory module has stayed above its sensor's critical limit (85 °C) for 10 minutes. Drain the node and fix its cooling before the hardware fails.
 
-        - alert: NodeNvmeHot
-          # Composite sensor of real drives; Longhorn's ctl_nvme* chips read -273 °C.
-          expr: node_hwmon_temp_celsius{chip=~"nvme_.*",sensor="temp1"} > 70
-          for: 30m
-          labels:
-            severity: warning
-          annotations:
-            summary: 'NVMe drive {{ $labels.chip }} on {{ $labels.kubernetes_node }} is at {{ $value | printf "%.0f" }} °C'
-            description: The drive's composite temperature has stayed above 70 °C for 30 minutes. Check the unit's airflow over the drive.
     - name: node.down
       rules:
         - alert: NodeDown
