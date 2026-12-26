@@ -41,7 +41,7 @@ controllers:
       main:
         image:
           repository: oci.trueforge.org/containerforge/theme-park
-          tag: 1.24.0@sha256:8dc21fdf48541307205b8322756294f9a6350a035b945c72716ba6006cab7ea4
+          tag: 1.24.0@sha256:ea9b2d4e89eb32f56029315d13bdc27cabe765996fb476dc06740036e9fc6967
 
         probes:
           startup:
