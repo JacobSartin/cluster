@@ -31,6 +31,25 @@ specs:
           - ports:
               - port: "8080"
                 protocol: TCP
+  - description: Alloy and unpoller push, Grafana queries
+    endpointSelector:
+      matchLabels:
+        app.kubernetes.io/component: single-binary
+    ingress:
+      - fromEndpoints:
+          - matchLabels:
+              k8s:io.kubernetes.pod.namespace: grafana-alloy
+              app.kubernetes.io/name: alloy
+          - matchLabels:
+              k8s:io.kubernetes.pod.namespace: unpoller
+              app.kubernetes.io/name: unpoller
+          - matchLabels:
+              k8s:io.kubernetes.pod.namespace: grafana-operator
+              app: grafana
+        toPorts:
+          - ports:
+              - port: "3100"
+                protocol: TCP
   - description: Prometheus scrapes every component and the gateway exporter
     endpointSelector: {}
     ingress:

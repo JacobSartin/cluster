@@ -52,7 +52,7 @@ controllers:
           UP_PROMETHEUS_INTERVAL: 60s
 
           UP_LOKI_DISABLE: "false"
-          UP_LOKI_URL: http://grafana-loki-gateway.grafana-loki.svc.cluster.local
+          UP_LOKI_URL: http://grafana-loki.grafana-loki.svc.cluster.local:3100
           UP_LOKI_INTERVAL: 2m
           UP_LOKI_TIMEOUT: 10s
 

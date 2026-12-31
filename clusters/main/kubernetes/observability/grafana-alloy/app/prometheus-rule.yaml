@@ -8,8 +8,8 @@ spec:
     - name: grafana-alloy.rules
       rules:
         - alert: GrafanaAlloyDroppingLogs
-          expr: sum by (namespace, pod, reason) (rate(loki_write_dropped_entries_total[5m])) > 0
-          for: 10m
+          expr: sum by (namespace, pod, reason) (rate(loki_write_dropped_entries_total[15m])) > 0
+          for: 20m
           labels:
             severity: critical
           annotations:
