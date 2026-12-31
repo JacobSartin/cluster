@@ -12,10 +12,10 @@ specs:
     ingress:
       - fromEndpoints:
           - {}
-  - description: Alloy and unpoller push, Grafana queries, all through the gateway
+  - description: Alloy and unpoller push, Grafana queries
     endpointSelector:
       matchLabels:
-        app.kubernetes.io/component: gateway
+        app.kubernetes.io/component: single-binary
     ingress:
       - fromEndpoints:
           - matchLabels:
@@ -29,7 +29,7 @@ specs:
               app: grafana
         toPorts:
           - ports:
-              - port: "8080"
+              - port: "3100"
                 protocol: TCP
   - description: Alloy and unpoller push, Grafana queries
     endpointSelector:
@@ -60,8 +60,6 @@ specs:
         toPorts:
           - ports:
               - port: "3100"
-                protocol: TCP
-              - port: "4040"
                 protocol: TCP
   - description: Agent reads through the API server proxy (agent-rbac.yaml)
     endpointSelector:

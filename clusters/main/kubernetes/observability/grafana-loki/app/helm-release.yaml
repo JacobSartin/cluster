@@ -84,24 +84,7 @@ spec:
         size: 5Gi
 
     gateway:
-      # The chart renders this PDB only when a limit is set.
-      replicas: 2
-      deploymentStrategy:
-        type: RollingUpdate
-        rollingUpdate:
-          maxSurge: 0
-          maxUnavailable: 1
-      resources:
-        requests:
-          cpu: 10m
-          memory: 32Mi
-      metrics:
-        resources:
-          requests:
-            cpu: 10m
-            memory: 32Mi
-      podDisruptionBudget:
-        maxUnavailable: 1
+      enabled: false
 
     sidecar:
       rules:
